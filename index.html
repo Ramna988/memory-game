@@ -1,24 +1,22 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="style.css" />
-    <title>Card flipping</title>
-  </head>
-  <body>
-    <main>
-      <h1>Thie-RAM Memory Games</h1>
-      <div class="card">
-        <div class="card-inner">
-          <div class="card-face card-back" aria-hidden="true">?</div>
-          <div class="card-face card-front">
-            <img src="images/cat.jpg" alt="Un chat" />
-          </div>
-        </div>
-      </div>
-    </main>
+<head>
+  <meta charset="UTF-8">
+  <title>Thie-RAM Memory Games</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Thie-RAM Memory Games</h1>
+  <p>
+    Reveals: <span id="reveals">0</span> |
+    Time: <span id="timer">0</span>s |
+    <span id="message"></span>
+  </p>
+  <button id="restart" type="button">Restart</button>
 
-    <script src="script.js"></script>
-  </body>
+  <div id="board"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <script src="script.js"></script>
+</body>
 </html>
