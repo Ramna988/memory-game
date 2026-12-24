@@ -1,9 +1,12 @@
 import express from "express";
+import cors from "cors";
 import db from "./db.js";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// MIDDLEWARE
+app.use(cors());
 app.use(express.json());
 
 // HOME
@@ -138,7 +141,7 @@ app.delete("/api/cards/:id", async (req, res) => {
     console.error("Error deleting card:", error);
 
     res.status(500).json({
-      error: "Unable to delete card",
+      error: "Unable to delete cards",
     });
   }
 });

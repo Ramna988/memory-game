@@ -6,15 +6,9 @@ const restartBtn = document.getElementById("restart");
 const canvas = document.getElementById("confetti");
 const ctx = canvas.getContext("2d");
 
-// Six unique images, each displayed twice
-const pairs = [
-  { id: "cat", name: "Cat", img: "images/cat.jpg" },
-  { id: "dog", name: "Dog", img: "images/dog.jpg" },
-  { id: "goat", name: "Goat", img: "images/goat.jpg" },
-  { id: "hourglass", name: "Hourglass", img: "images/hourglass.jpg" },
-  { id: "sleepingface", name: "Sleeping Face", img: "images/sleepingface.jpg" },
-  { id: "swan", name: "Swan", img: "images/swan.jpg" },
-];
+const API_URL = "http://localhost:3000/api/cards";
+
+let pairs = [];
 
 let firstCard = null;
 let secondCard = null;
@@ -41,8 +35,38 @@ function shuffle(list) {
   return shuffledList;
 }
 
-// Create one card
+// Get cards from the Backend API
+async function getCards() {
+  try {
+    const response = await fetch(API_URL);
 
+    if (!response.ok) {
+      throw new Error("Unable to retrieve cards from the API");
+    }
+
+    const cards = await response.json();
+
+    if (!Array.isArray(cards) || cards.length < 2) {
+      throw new Error("The API must return at least two cards");
+    }
+
+    return cards.map((card) => ({
+      id: String(card.id),
+      name: card.name,
+      img: card.image_url,
+    }));
+  } catch (error) {
+    console.error("Error loading cards:", error);
+
+    board.innerHTML = "";
+    messageText.textContent =
+      "Unable to load cards. Please check that the server is running.";
+
+    return [];
+  }
+}
+
+// Create one card
 function createCard(card) {
   const button = document.createElement("button");
   button.type = "button";
@@ -77,6 +101,10 @@ function createCard(card) {
 
 // Start or restart the game
 function startGame() {
+  if (pairs.length === 0) {
+    return;
+  }
+
   board.innerHTML = "";
 
   firstCard = null;
@@ -270,5 +298,13 @@ function launchConfetti() {
 window.addEventListener("resize", resizeCanvas);
 restartBtn.addEventListener("click", startGame);
 
-// Start the game
-startGame();
+// Load cards and start the game
+async function initializeGame() {
+  pairs = await getCards();
+
+  if (pairs.length > 0) {
+    startGame();
+  }
+}
+
+initializeGame();
