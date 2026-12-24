@@ -1,0 +1,12 @@
+# macOS
+.DS_Store
+
+# Dependencies
+node_modules/
+
+# SQLite database
+*.sqlite3
+*.db
+
+# Temporary test files
+backend/test-db.mjs
