@@ -1,22 +1,32 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Thie-RAM Memory Games</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <h1>Thie-RAM Memory Games</h1>
-  <p>
-    Reveals: <span id="reveals">0</span> |
-    Time: <span id="timer">0</span>s |
-    <span id="message"></span>
-  </p>
-  <button id="restart" type="button">Restart</button>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <div id="board"></div>
-  <canvas id="confetti" aria-hidden="true"></canvas>
+    <title>Thie-RAM Memory Game</title>
 
-  <script src="script.js"></script>
-</body>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+
+  <body>
+    <main>
+      <h1>Thie-RAM Memory Game</h1>
+
+      <section class="game-info" aria-label="Game information">
+        <p>Reveals: <span id="reveals">0</span></p>
+
+        <p>Time: <span id="timer">0</span>s</p>
+
+        <p id="message" aria-live="polite"></p>
+      </section>
+
+      <button id="restart" type="button">Restart</button>
+
+      <div id="board" aria-label="Memory game cards"></div>
+    </main>
+
+    <canvas id="confetti" aria-hidden="true"></canvas>
+  </body>
 </html>
