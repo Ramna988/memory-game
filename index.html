@@ -3,22 +3,30 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Thie-RAM Memory Game</title>
+
     <link rel="stylesheet" href="style.css" />
-    <title>Card flipping</title>
+    <script src="script.js" defer></script>
   </head>
+
   <body>
     <main>
-      <h1>Thie-RAM Memory Games</h1>
-      <div class="card">
-        <div class="card-inner">
-          <div class="card-face card-back" aria-hidden="true">?</div>
-          <div class="card-face card-front">
-            <img src="images/cat.jpg" alt="Un chat" />
-          </div>
-        </div>
-      </div>
+      <h1>Thie-RAM Memory Game</h1>
+
+      <section class="game-info" aria-label="Game information">
+        <p>Reveals: <span id="reveals">0</span></p>
+
+        <p>Time: <span id="timer">0</span>s</p>
+
+        <p id="message" aria-live="polite"></p>
+      </section>
+
+      <button id="restart" type="button">Restart</button>
+
+      <div id="board" aria-label="Memory game cards"></div>
     </main>
 
-    <script src="script.js"></script>
+    <canvas id="confetti" aria-hidden="true"></canvas>
   </body>
 </html>
