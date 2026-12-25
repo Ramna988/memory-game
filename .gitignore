@@ -10,3 +10,4 @@ node_modules/
 
 # Temporary test files
 backend/test-db.mjs
+.vercel

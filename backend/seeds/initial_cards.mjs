@@ -1,8 +1,14 @@
 export const seed = async (knex) => {
-  // Deletes ALL existing entries
-  await knex("cards").del();
+  // Check if cards already exist
+  const existingCards = await knex("cards").first();
 
-  // Inserts seed entries
+  // Do not insert cards again if the table is not empty
+  if (existingCards) {
+    console.log("Cards already exist. Seed skipped.");
+    return;
+  }
+
+  // Insert initial cards
   await knex("cards").insert([
     {
       name: "Fox",
@@ -35,4 +41,6 @@ export const seed = async (knex) => {
         "https://images.unsplash.com/photo-1570481662006-a3a1374699e8?w=400",
     },
   ]);
+
+  console.log("Initial cards inserted successfully.");
 };

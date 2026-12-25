@@ -6,7 +6,7 @@ const restartBtn = document.getElementById("restart");
 const canvas = document.getElementById("confetti");
 const ctx = canvas.getContext("2d");
 
-const API_URL = "http://localhost:3000/api/cards";
+const API_URL = "https://thie-ram-memory-game.onrender.com/api/cards";
 
 let pairs = [];
 

@@ -146,7 +146,25 @@ app.delete("/api/cards/:id", async (req, res) => {
   }
 });
 
-// START SERVER
-app.listen(PORT, () => {
-  console.log(`Server running at http://localhost:${PORT}`);
-});
+// INITIALIZE DATABASE AND START SERVER
+async function startServer() {
+  try {
+    // Run pending migrations
+    await db.migrate.latest();
+    console.log("Database migrations completed.");
+
+    // Insert initial cards only if the table is empty
+    await db.seed.run();
+    console.log("Database seeds completed.");
+
+    // Start the server after database initialization
+    app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
+    });
+  } catch (error) {
+    console.error("Unable to initialize the database:", error);
+    process.exit(1);
+  }
+}
+
+startServer();
