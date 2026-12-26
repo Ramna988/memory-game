@@ -1,6 +1,6 @@
 # Thie-RAM Memory Game
 
-A simple memory card game built by **Ramna and Beugre** as a HackYourFuture Foundation Project.
+A memory card game built by **Ramna and Beugre** as a HackYourFuture Foundation Project.
 
 **Play the game:** https://memory-game-backend-tawny.vercel.app/
 
@@ -50,7 +50,7 @@ The frontend and backend are separate parts of the application.
 5. The API sends the card information back as JSON.
 6. The frontend uses this information to display the game.
 
-### Simple architecture
+### Our architecture
 
 ```text
 Player's browser
@@ -71,6 +71,25 @@ SQLite database
       v
 JSON response to the frontend
 ```
+## arborescence 
+
+memory-game/
+│
+├── index.html
+├── style.css
+├── script.js
+├── images/
+│
+├── backend/
+│   ├── server.js
+│   ├── db.js
+│   ├── knexfile.cjs
+│   ├── migrations/
+│   ├── seeds/
+│   └── package.json
+│
+├── README.md
+└── .gitignore
 
 ## Live links
 
