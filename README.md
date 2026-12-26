@@ -1,220 +1,181 @@
-# Memory Game
+# Thie-RAM Memory Game
 
-A web-based Memory Game developed collaboratively by **Beugre and Ramna** as part of the HackYourFuture (HYF) learning project.
+A simple memory card game built by **Ramna and Beugre** as a HackYourFuture Foundation Project.
 
-The project combines a JavaScript frontend with a Node.js and Express backend. The backend provides card data through a REST API, while the frontend handles the game interface and interactions.
+**Play the game:** https://memory-game-backend-tawny.vercel.app/
 
-## Live Demo
+## About the project
 
-- **Frontend:** https://memory-game-nine-teal.vercel.app
-- **Backend API:** https://thie-ram-memory-game.onrender.com
-- **Cards endpoint:** https://thie-ram-memory-game.onrender.com/api/cards
+The goal is to find all matching pairs of animal pictures.
 
-## Features
+The game has 12 cards: 6 different pictures, and each picture appears twice. At the beginning, all cards are face down. The player turns over two cards at a time and tries to remember where each picture is.
 
-- Display six cards retrieved from the backend API.
-- Flip cards to reveal their images.
-- Select two cards and check whether they form a matching pair.
-- Recognize matching pairs.
-- Restart the game and play again.
-- Load card information dynamically from the backend.
+This project helped us practise frontend and backend development and understand how they communicate through an API.
 
-## Technologies Used
+## How to play
 
-### Frontend
+1. Open the game using the link above.
+2. Select a card to reveal its picture.
+3. Select another card.
+4. If the pictures match, they stay visible.
+5. If they do not match, they are hidden again.
+6. Continue until all pairs are found.
+7. Select **Restart** to start a new game.
 
-- HTML5
-- CSS3
-- JavaScript
+The game also shows the number of reveals and the time. A message appears when the player finds all pairs.
 
-### Backend
+## Technologies
 
-- Node.js
-- Express.js
-- Knex.js
-- SQLite3
-- CORS
+| Technology | How we use it |
+| --- | --- |
+| HTML | Builds the structure of the game page. |
+| CSS | Styles the page and cards, including the flip animation. |
+| JavaScript | Controls the game and sends requests to the API. |
+| Node.js | Runs the backend JavaScript code. |
+| Express | Creates the backend server and API routes. |
+| SQLite | Stores the card information. |
+| Knex | Helps the backend communicate with SQLite and manage database migrations. |
+| Git and GitHub | Help us save our code and work together. |
+| Vercel | Hosts the frontend. |
+| Render | Hosts the backend API. |
 
-### Deployment
+## How the application works
 
-- Vercel — Frontend
-- Render — Backend
+The frontend and backend are separate parts of the application.
 
-## Project Structure
+1. The frontend is opened in the player's browser.
+2. JavaScript uses `fetch()` to request the cards from the backend.
+3. The Express API receives the request.
+4. The backend uses Knex to get the cards from the SQLite database.
+5. The API sends the card information back as JSON.
+6. The frontend uses this information to display the game.
 
-```text
-memory-game/
-│
-├── backend/
-│   ├── migrations/
-│   │   └── 20261223162232_create_cards_table.cjs
-│   ├── seeds/
-│   │   └── initial_cards.mjs
-│   ├── db.js
-│   ├── knexfile.cjs
-│   ├── server.js
-│   ├── test-db.mjs
-│   ├── package.json
-│   └── package-lock.json
-│
-├── images/
-│   ├── cat.jpg
-│   ├── dog.jpg
-│   ├── goat.jpg
-│   ├── hourglass.jpg
-│   ├── sleepingface.jpg
-│   └── swan.jpg
-│
-├── index.html
-├── style.css
-├── script.js
-├── .gitignore
-└── README.md
-```
-
-## Getting Started
-
-### Prerequisites
-
-Make sure you have installed:
-
-- Node.js
-- npm
-- Git
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/Ramna988/memory-game.git
-cd memory-game
-```
-
-### 2. Install backend dependencies
-
-```bash
-cd backend
-npm install
-```
-
-### 3. Start the backend server
-
-For local development:
-
-```bash
-npm run dev
-```
-
-The API should be available at:
+### Simple architecture
 
 ```text
-http://localhost:3000
+Player's browser
+      |
+      | fetch() request
+      v
+Frontend (HTML, CSS, JavaScript)
+      |
+      | GET /api/cards
+      v
+Backend (Node.js and Express)
+      |
+      | Knex
+      v
+SQLite database
+      |
+      | Card information
+      v
+JSON response to the frontend
 ```
 
-### 4. Open the frontend
+## Live links
 
-Open `index.html` in your browser.
+- **Frontend:** https://memory-game-backend-tawny.vercel.app/
+- **Backend:** https://thie-ram-memory-game.onrender.com
+- **Cards API:** https://thie-ram-memory-game.onrender.com/api/cards
+- **GitHub repository:** https://github.com/Ramna988/memory-game
 
-Make sure the backend server is running so the frontend can retrieve the cards from the API.
+You can open the cards API link in a browser to see the card data returned by the backend.
 
-## Backend API
+## Run the backend on your computer
 
-The backend exposes a REST API to provide card data.
+You need Node.js and npm installed.
 
-### Get all cards
+1. Clone the repository:
 
-**Endpoint:**
+   ```bash
+   git clone https://github.com/Ramna988/memory-game.git
+   ```
 
-```http
-GET /api/cards
-```
+2. Open the project folder:
 
-**Local URL:**
+   ```bash
+   cd memory-game
+   ```
+
+3. Go to the backend folder:
+
+   ```bash
+   cd backend
+   ```
+
+4. Install the dependencies:
+
+   ```bash
+   npm install
+   ```
+
+5. Start the backend in development mode:
+
+   ```bash
+   npm run dev
+   ```
+
+The backend normally runs locally on port `3000`.
+
+Open this address to check the API:
 
 ```text
 http://localhost:3000/api/cards
 ```
 
-**Production URL:**
+If `npm run dev` is not available in your local version, check the `scripts` section in `backend/package.json` and use the start command defined there.
+
+## Open the frontend
+
+Open the project's `index.html` file in a browser. You can also use the Live Server extension in Visual Studio Code.
+
+The current frontend is configured to request card data from the deployed Render API. To test a local backend instead, check the API URL in `script.js` and use:
 
 ```text
-https://thie-ram-memory-game.onrender.com/api/cards
+http://localhost:3000/api/cards
 ```
 
-The endpoint returns card information in JSON format, including:
+Remember to use the deployed Render API URL again before deploying the frontend.
 
-- `id` — Card identifier
-- `name` — Card name
-- `image_url` — Image URL
+## Teamwork
 
-## Database
+We divided the main responsibilities by area:
 
-The project uses SQLite to store card information.
+- **Ramna — Frontend:** page structure, design, card display and game interactions.
+- **Beugre — Backend and database:** Node.js, Express, API routes, SQLite and Knex.
 
-Knex.js manages database migrations and seeds.
+We also worked together on the project architecture, connecting the frontend to the backend, testing, fixing problems, reviewing code and preparing the presentation.
 
-- Migrations create the database structure.
-- Seeds insert the initial card records.
-- Database initialization takes place when the backend server starts.
+We used Trello to organise tasks and GitHub branches and Pull Requests to share and review our changes before merging them into the main branch.
 
-**Deployment note:** The current Render deployment uses a SQLite database on the service filesystem. On the free instance, this storage is not persistent across certain restarts or redeployments. Initial seed data is recreated when the database is empty.
+## Testing
 
-## Team & Responsibilities
+During development, we checked that:
 
-This project is developed collaboratively by two team members.
+- The API returns the card information.
+- The animal pictures appear in the game.
+- Cards can be turned over.
+- Matching pairs stay visible.
+- Non-matching cards are hidden again.
+- The reveal counter and timer work.
+- The winning message appears when all pairs are found.
+- The Restart button starts a new game.
+- The deployed frontend can get card data from the deployed backend.
 
-| Team member | Main responsibility  |
-| ----------- | -------------------- |
-| Beugre      | Backend development  |
-| Ramna       | Frontend development |
+## Known limitation
 
-### Shared responsibilities
+The current backend uses SQLite on the Render free service. Its local file storage may not be permanent after a restart or a new deployment. The project adds the initial cards again when the database table is empty.
 
-Both team members collaborate on:
+This is suitable for the current project demonstration, but a future version that saves player scores or other user data should use persistent database storage.
 
-- Project architecture and integration.
-- Testing and debugging.
-- GitHub code reviews and Pull Requests.
-- Documentation.
-- Coordination and project planning through Trello.
+## Possible future improvements
 
-## Git Workflow
-
-The team uses Git and GitHub to manage the development process.
-
-The workflow includes:
-
-1. Creating feature-specific branches.
-2. Working independently on assigned tasks.
-3. Committing changes with descriptive messages.
-4. Pushing branches to GitHub.
-5. Opening Pull Requests.
-6. Reviewing and approving changes before merging.
-
-## Deployment
-
-The application is deployed using two services:
-
-- **Frontend:** Vercel
-- **Backend:** Render
-
-The frontend communicates with the deployed backend API to retrieve the card data.
-
-## Known Limitations
-
-- The backend uses SQLite on Render's free filesystem, which does not guarantee permanent data persistence.
-- The Vercel project was deployed through the Vercel CLI and is not automatically connected to GitHub. New frontend deployments must therefore be triggered manually.
-
-## Learning Objectives
-
-This project provides practical experience with:
-
-- Frontend and backend development.
-- REST API design and integration.
-- Database management with SQLite and Knex.
-- Git and GitHub collaboration.
-- Branching and Pull Request workflows.
-- Debugging and deployment.
+- Add different difficulty levels.
+- Add more card themes.
+- Save the best scores in a database.
+- Add a leaderboard.
+- Improve accessibility and the mobile experience.
 
 ---
 
-**Developed as part of the HackYourFuture learning journey.**
+**Built by Ramna and Beugre — HackYourFuture Foundation Project.**
