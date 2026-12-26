@@ -72,7 +72,7 @@ SQLite database
 JSON response to the frontend
 ```
 ## arborescence 
-
+```
 memory-game/
 │
 ├── index.html
@@ -90,7 +90,7 @@ memory-game/
 │
 ├── README.md
 └── .gitignore
-
+```
 ## Live links
 
 - **Frontend:** https://memory-game-backend-tawny.vercel.app/
