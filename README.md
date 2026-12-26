@@ -25,7 +25,7 @@ The project combines a JavaScript frontend with a Node.js and Express backend. T
 
 - HTML5
 - CSS3
-- JavaScript (Vanilla JavaScript)
+- JavaScript
 
 ### Backend
 
